@@ -147,10 +147,10 @@
     </p>
 
     <h1>Tres en Raya</h1>
-    <p class="fecha">Última actualización: 26 de agosto de 2026</p>
+    <p class="fecha">Última actualización: 5 de noviembre de 2026</p>
 
     <div class="resumen">
-      <p><strong>En una frase:</strong> esta app no envía ni recibe nada. Todo lo que guarda —tus ajustes, tus estadísticas, la partida en curso— se queda en tu dispositivo y nunca sale de él.</p>
+      <p><strong>En una frase:</strong> la app de Android no envía ni recibe nada. Todo lo que guarda —tus ajustes, tus estadísticas, la partida en curso— se queda en tu dispositivo y nunca sale de él. La versión web cuenta las visitas: lo explica el apartado <a href="#web-es">Versión web</a>.</p>
     </div>
 
     <section>
@@ -181,6 +181,14 @@
       <p>Versiones anteriores a la 1.0.25 mostraban anuncios de Google AdMob. Desde la 1.0.25 la app no incluye ningún SDK de anuncios, de analítica ni de terceros de ningún tipo.</p>
     </section>
 
+    <section id="web-es">
+      <h2>Versión web</h2>
+      <p>El mismo juego se puede usar en el navegador, en <a href="https://tresenraya.angelgf.com.es/">tresenraya.angelgf.com.es</a>. Todo lo anterior vale también para ella, con una diferencia: la versión web cuenta las visitas con WebAnalytics, una herramienta de analítica del propio desarrollador que funciona en su servidor. La app de Android no la lleva.</p>
+      <p>Cada vez que se abre la página se envían a ese servidor la dirección de la página, la página desde la que llegas (si la hay), el navegador y el sistema que usas (<em>user agent</em>), el idioma, la resolución de la pantalla y un identificador aleatorio de visitante, y el servidor anota la fecha y la hora. El identificador se guarda en el <code>localStorage</code> de tu navegador (<code>wa_visitor_id</code>) para distinguir una visita nueva de una repetida: es un número al azar, sin tu nombre ni ningún otro dato tuyo.</p>
+      <p>El servidor recibe tu dirección IP, como cualquier web que visitas. La consulta una vez al servicio ip-api.com para saber el país y la ciudad aproximados, y guarda la IP recortada (sin su último número; en IPv6, solo sus primeros 48 bits). Los datos no se venden ni se ceden a nadie: solo los ve el desarrollador, como estadísticas de visitas.</p>
+      <p>Si no quieres que se cuente tu visita, puedes bloquear las peticiones a <code>webanalytics-api.angelgf.com.es</code> o borrar los datos del sitio en tu navegador. Para cualquier duda sobre estos datos, o para ejercer tus derechos sobre ellos, escribe a <a href="mailto:angelgf@gmail.com">angelgf@gmail.com</a>.</p>
+    </section>
+
     <section>
       <h2>Permisos de Android</h2>
       <p>El manifiesto de la app declara el permiso <code>android.permission.INTERNET</code>, que exige el propio motor de la aplicación (WebView de Cordova) para poder existir como componente del sistema, aunque el contenido de la app no lo usa: como se explica arriba, la política de seguridad de contenido bloquea cualquier conexión de red desde la pantalla del juego. No se solicita ningún otro permiso: ni cámara, ni ubicación, ni contactos, ni almacenamiento externo.</p>
@@ -188,7 +196,7 @@
 
     <section>
       <h2>Menores de edad</h2>
-      <p>La app no recoge datos de nadie, independientemente de su edad. Es adecuada para todos los públicos.</p>
+      <p>La app no recoge datos de nadie, independientemente de su edad, y la versión web solo cuenta las visitas como se explica arriba, igual para todo el mundo. Es adecuada para todos los públicos.</p>
     </section>
 
     <section>
@@ -206,10 +214,10 @@
     </p>
 
     <h1>Tic-Tac-Toe</h1>
-    <p class="fecha">Last updated: August 26, 2026</p>
+    <p class="fecha">Last updated: November 5, 2026</p>
 
     <div class="resumen">
-      <p><strong>In one sentence:</strong> this app sends and receives nothing. Everything it stores — your settings, your stats, the game in progress — stays on your device and never leaves it.</p>
+      <p><strong>In one sentence:</strong> the Android app sends and receives nothing. Everything it stores — your settings, your stats, the game in progress — stays on your device and never leaves it. The web version counts visits: see <a href="#web-en">Web version</a>.</p>
     </div>
 
     <section>
@@ -240,6 +248,14 @@
       <p>Versions prior to 1.0.25 showed Google AdMob ads. As of 1.0.25 the app includes no ad, analytics, or third-party SDK of any kind.</p>
     </section>
 
+    <section id="web-en">
+      <h2>Web version</h2>
+      <p>The same game can be played in the browser, at <a href="https://tresenraya.angelgf.com.es/">tresenraya.angelgf.com.es</a>. Everything above applies to it too, with one difference: the web version counts visits with WebAnalytics, an analytics tool of the developer's own, running on the developer's server. The Android app doesn't include it.</p>
+      <p>Each time the page is opened, it sends that server the page address, the page you came from (if any), your browser and system (<em>user agent</em>), the language, the screen resolution and a random visitor identifier, and the server records the date and time. The identifier is kept in your browser's <code>localStorage</code> (<code>wa_visitor_id</code>) to tell a new visit from a returning one: it's a random number, with no name or any other data about you.</p>
+      <p>The server receives your IP address, like any website you visit. It looks it up once with the ip-api.com service to get the approximate country and city, and stores the IP truncated (without its last number; for IPv6, only its first 48 bits). The data isn't sold or shared with anyone: only the developer sees it, as visit statistics.</p>
+      <p>If you don't want your visit counted, you can block requests to <code>webanalytics-api.angelgf.com.es</code> or clear the site's data in your browser. For any question about this data, or to exercise your rights over it, write to <a href="mailto:angelgf@gmail.com">angelgf@gmail.com</a>.</p>
+    </section>
+
     <section>
       <h2>Android permissions</h2>
       <p>The app's manifest declares the <code>android.permission.INTERNET</code> permission, required by the app's own engine (Cordova's WebView) to exist as a system component, even though the app's content doesn't use it: as explained above, the content security policy blocks any network connection from the game screen. No other permission is requested: no camera, location, contacts, or external storage.</p>
@@ -247,7 +263,7 @@
 
     <section>
       <h2>Children</h2>
-      <p>The app collects no data from anyone, regardless of age. It's suitable for all audiences.</p>
+      <p>The app collects no data from anyone, regardless of age, and the web version only counts visits as explained above, the same for everyone. It's suitable for all audiences.</p>
     </section>
 
     <section>

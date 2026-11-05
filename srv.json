@@ -1,0 +1,10 @@
+{
+  "app": "tresenraya",
+  "web": {
+    "estatica": "www",
+    "dominio": "tresenraya.angelgf.com.es"
+  },
+  "pasos": [
+    { "programa": "node", "argumentos": ["deploy/web.mjs"] }
+  ]
+}
