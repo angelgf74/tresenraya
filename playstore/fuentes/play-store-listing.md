@@ -10,8 +10,8 @@ descripción completa 4000 caracteres. Todos los textos de abajo cumplen esos l�
 **Nombre de la app** (12/30)
 Tres en Raya
 
-**Descripción breve** (68/80)
-Tres en raya con IA invencible, multijugador, torneos y estadísticas
+**Descripción breve** (79/80)
+Tres en raya con IA invencible, 2 jugadores en un móvil, torneos y estadísticas
 
 **Descripción completa**
 
@@ -38,7 +38,10 @@ CARACTERÍSTICAS
   visible y respeto a "reducir movimiento"
 • Sin conexión necesaria para jugar
 
-Gratis, sin anuncios y sin registro.
+Según el país lo conocerás como tres en raya, tres en línea, gato, triqui,
+michi, ta-te-ti, la vieja o tic-tac-toe: es el mismo juego.
+
+Gratis y sin registro.
 
 ---
 
@@ -47,8 +50,8 @@ Gratis, sin anuncios y sin registro.
 **App name** (11/30)
 Tic-Tac-Toe
 
-**Short description** (69/80)
-Tic-tac-toe with an unbeatable AI, multiplayer, tournaments and stats
+**Short description** (78/80)
+Tic-tac-toe with an unbeatable AI, 2 players on one phone, tournaments & stats
 
 **Full description**
 
@@ -74,4 +77,6 @@ FEATURES
   and respects "reduce motion"
 • No connection needed to play
 
-Free, no ads, no sign-up.
+Also known as noughts and crosses or Xs and Os.
+
+Free, no sign-up.
