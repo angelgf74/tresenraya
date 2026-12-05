@@ -121,7 +121,9 @@ body {
     max-width: 440px;
     width: 100%;
     margin: 0 auto;
-    padding: 0.5rem 1rem 0.5rem;
+    /* --alto-banner: alto del banner de AdMob, que va superpuesto abajo; lo fija
+       anuncios.js cuando carga (0 en la web o sin anuncio). */
+    padding: 0.5rem 1rem calc(0.5rem + var(--alto-banner, 0px));
     min-height: 100vh;
 }
 
@@ -643,6 +645,21 @@ h1.burning {
     background-color: #FBF0EB;
 }
 
+/* Acción secundaria neutra (ayuda → «Privacidad de los anuncios»), con el
+   mismo tamaño compacto que la de borrar. */
+.btn-outline-secondary {
+    background-color: transparent;
+    border-color: #A9A196;
+    color: #4A443D;
+    font-size: 0.92rem;
+    padding: 0.7rem 1rem;
+}
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus,
+.btn-outline-secondary:active {
+    background-color: #F1ECE4;
+}
+
 /* ── Movimiento reducido ──
    Se desactiva animación por animación en vez de con una regla global: un
    `animation: none` indiscriminado dejaría los puntos de "Pensando" en su
@@ -662,7 +679,7 @@ h1.burning {
 .toast {
     position: fixed;
     left: 50%;
-    bottom: calc(2rem + env(safe-area-inset-bottom));
+    bottom: calc(2rem + env(safe-area-inset-bottom) + var(--alto-banner, 0px));
     transform: translateX(-50%) translateY(0.5rem);
     max-width: 80vw;
     padding: 0.6rem 1.1rem;
@@ -778,7 +795,7 @@ h1.burning {
 
 /* ── Pantallas muy pequeñas ── */
 @media (max-width: 360px) {
-    .game-container { padding: .75rem .75rem 1.5rem; }
+    .game-container { padding: .75rem .75rem calc(1.5rem + var(--alto-banner, 0px)); }
     h1.burning { font-size: 2rem; }
     .tipojugador { font-size: 2rem; }
 }

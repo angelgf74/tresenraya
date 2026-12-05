@@ -556,10 +556,21 @@ function abrirModalTorneo() {
     alAbrirModal('modalTorneo');
 }
 
+// Al aceptar el resultado (de una partida o de un torneo), y no al abrirlo,
+// para no taparlo: Anuncios.trasPartida (anuncios.js) decide si toca pedir
+// la valoración o enseñar un intersticial. En la web no hace nada, y en los
+// tests anuncios.js ni siquiera se carga.
+async function anunciosTrasPartida() {
+    if (typeof Anuncios === 'undefined') return;
+    const victoriaContraIA = hayIA() && Estado.tablero.ganador === jugadorHumano();
+    await Anuncios.trasPartida(victoriaContraIA, localStorage);
+}
+
 async function aceptarModal() {
     document.getElementById('modalBackdrop').style.display = 'none';
     document.getElementById('modalPartida').style.display  = 'none';
     alCerrarModal();
+    await anunciosTrasPartida();
     await delay(600);
     await nuevoJuego();
 }
@@ -570,6 +581,7 @@ async function aceptarModalTorneo() {
     alCerrarModal();
     Estado.marcador = [0, 0, 0];
     Estado.turnoInicial = 1;
+    await anunciosTrasPartida();
     await delay(600);
     await iniciarJuego();
 }
@@ -818,6 +830,9 @@ function resetEstadisticas() {
 // ── Ayuda ──────────────────────────────────────────────
 function mostrarAyuda() {
     pausarTimer();
+    // «Privacidad de los anuncios» solo si Google exige ofrecerlo (ver anuncios.js).
+    const hayPrivacidad = typeof Anuncios !== 'undefined' && Anuncios.hayOpcionesDePrivacidad();
+    document.getElementById('btnPrivacidadAnuncios').style.display = hayPrivacidad ? '' : 'none';
     document.getElementById('ayudaBackdrop').style.display = '';
     document.getElementById('modalAyuda').style.display    = '';
     alAbrirModal('modalAyuda');
@@ -930,6 +945,9 @@ function bindEvents() {
     document.getElementById('btnIdioma').addEventListener('click', toggleIdioma);
     document.getElementById('btnAyuda').addEventListener('click', mostrarAyuda);
     document.getElementById('btnCerrarAyuda').addEventListener('click', cerrarAyuda);
+    document.getElementById('btnPrivacidadAnuncios').addEventListener('click', () => {
+        if (typeof Anuncios !== 'undefined') Anuncios.mostrarOpcionesDePrivacidad();
+    });
     document.getElementById('ayudaBackdrop').addEventListener('click', cerrarAyuda);
 
     document.getElementById('btnVolumen').addEventListener('click', toggleMute);
@@ -990,7 +1008,11 @@ async function arrancar() {
     else await iniciarJuego();
 }
 
-document.addEventListener('deviceready', arrancar, false);
+// En Android, los anuncios se piden después de arrancar el juego, sin esperarlos.
+document.addEventListener('deviceready', async () => {
+    await arrancar();
+    if (typeof Anuncios !== 'undefined') Anuncios.iniciar();
+}, false);
 
 // Fallback para pruebas en navegador de escritorio
 if (!window.cordova) {

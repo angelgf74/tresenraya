@@ -45,6 +45,7 @@ module.exports = [
                 aplicarIdioma: 'readonly',  // i18n.js
                 TRADUCCIONES: 'readonly',   // i18n.js
                 Estado: 'readonly',         // app.js
+                Anuncios: 'readonly',       // anuncios.js
 
                 // Del entorno Cordova / plugins
                 cordova: 'readonly',
@@ -67,7 +68,7 @@ module.exports = [
             'no-unused-vars': ['warn', {
                 args: 'none',
                 caughtErrors: 'none',
-                varsIgnorePattern: '^(Tablero|Juego|LINEAS|TRADUCCIONES|Estado|t|aplicarIdioma)$'
+                varsIgnorePattern: '^(Tablero|Juego|LINEAS|TRADUCCIONES|Estado|t|aplicarIdioma|Anuncios)$'
             }],
             'no-dupe-keys': 'error',
             'no-dupe-args': 'error',

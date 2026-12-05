@@ -3,9 +3,11 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-    <!-- Todo va dentro del APK y ya no hay anuncios, así que la app no hace
-         ni una petición de red: connect-src queda en 'none' y el único
-         esquema externo es gap:, que necesita el puente de Cordova. -->
+    <!-- Los anuncios de Android son vistas nativas (android-config/Anuncios.java)
+         encima del WebView y no pasan por esta CSP. -->
+    <!-- Todo va dentro del APK, así que la página no hace ni una petición de
+         red: connect-src queda en 'none' y el único esquema externo es gap:,
+         que necesita el puente de Cordova. -->
     <meta http-equiv="Content-Security-Policy"
           content="default-src 'self' data: gap: 'unsafe-inline';
                    style-src 'self' 'unsafe-inline';
@@ -286,15 +288,15 @@
             <section class="ayuda-seccion">
                 <h3><svg class="ico" aria-hidden="true"><use href="#i-niveles"></use></svg> <span data-i18n="ayudaNivelTitulo">Nivel de dificultad</span></h3>
                 <ul class="ayuda-lista">
-                    <li data-i18n="ayudaNivelFacil"><strong>Fácil</strong> — 2 jugadas por delante.</li>
-                    <li data-i18n="ayudaNivelMedio"><strong>Medio</strong> — 3 jugadas por delante.</li>
-                    <li data-i18n="ayudaNivelDificil"><strong>Difícil</strong> — 6 jugadas por delante.</li>
-                    <li data-i18n="ayudaNivelImposible"><strong>Imposible</strong> — árbol de juego completo.</li>
+                    <li data-i18n="ayudaNivelFacil"><strong>Fácil</strong> — juega bien la mitad de las veces; el resto, mueve al azar y puede regalar la partida.</li>
+                    <li data-i18n="ayudaNivelMedio"><strong>Medio</strong> — juega bien 3 de cada 4 jugadas; el resto elige al azar entre las que no pierden.</li>
+                    <li data-i18n="ayudaNivelDificil"><strong>Difícil</strong> — juega bien 9 de cada 10 jugadas; el resto elige al azar entre las que no pierden.</li>
+                    <li data-i18n="ayudaNivelImposible"><strong>Imposible</strong> — juego perfecto, nunca pierde.</li>
                 </ul>
             </section>
             <section class="ayuda-seccion">
                 <h3><svg class="ico" aria-hidden="true"><use href="#i-deshacer"></use></svg> <span data-i18n="ayudaDeshacerTitulo">Deshacer</span></h3>
-                <p data-i18n="ayudaDeshacerTexto">En modo humano vs humano aparece el botón <strong>Deshacer</strong> para retirar la última ficha.</p>
+                <p data-i18n="ayudaDeshacerTexto">El botón <strong>Deshacer</strong> retira la última jugada; se puede pulsar varias veces seguidas. Contra la IA, retira también su respuesta, para dejar el turno en tus manos.</p>
             </section>
             <section class="ayuda-seccion">
                 <h3><svg class="ico" aria-hidden="true"><use href="#i-reloj"></use></svg> <span data-i18n="ayudaTemporizadorTitulo">Temporizador</span></h3>
@@ -306,6 +308,7 @@
             </section>
         </div>
         <div class="modal-custom-footer">
+            <button class="btn btn-outline-secondary" id="btnPrivacidadAnuncios" data-i18n="privacidadAnuncios" style="display:none">Privacidad de los anuncios</button>
             <button class="btn btn-primary" id="btnCerrarAyuda" data-i18n="cerrar">Cerrar</button>
         </div>
     </div>
@@ -318,6 +321,7 @@
 <script src="js/game.js"></script>
 <script src="js/sounds.js"></script>
 <script src="js/i18n.js"></script>
+<script src="js/anuncios.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

@@ -39,3 +39,37 @@ en `playstore/listing/<idioma>/changelogs/<versionCode>.txt`, la ficha en
 
 Para probar en el móvil: `gplay compilar --apk` y después `.\install-usb.ps1`, que instala
 el APK más reciente de `release/` y abre la app.
+
+## Anuncios y valoración (Android, desde la 1.0.27)
+
+- **Público con niños → política de Familias.** En Play Console el público objetivo incluye todas
+  las edades (desde 2019) y la clasificación es PEGI 3. Por eso:
+  - El SDK es `play-services-ads` 25.5.0 (en `android-config/build-extras.gradle`), el único de
+    Google en la lista de SDK de anuncios autocertificados de Familias; el GMA Next-Gen SDK no
+    estaba en ella el 2026-12-05. La 25.x pasa a obsoleta el 30-06-2027 y se descontinúa el
+    30-06-2028: migrar cuando Next-Gen entre en esa lista.
+  - `www/js/anuncios.js` inicia los anuncios con `tratamientoEdad: 'CHILD'` y
+    `clasificacionMaxima: 'G'` para todos: anuncios no personalizados y sin formulario de
+    consentimiento (UMP con `setTagForUnderAgeOfConsent`). El botón «Privacidad de los anuncios»
+    de la ayuda solo sale si UMP lo exige.
+  - `config.xml` quita los permisos `AD_ID` y `ACCESS_ADSERVICES_*` que añade el SDK
+    (`tools:node="remove"`); `hooks/manifest-tools.js` (after_prepare) declara `xmlns:tools` en el
+    manifiesto, porque Cordova no lo hace y sin él no compila.
+  - Si se cambia el público en Play Console, cambiar esto a la vez, y la política de privacidad.
+- **Clases nativas propias** en `android-config/`, que copia el hook a
+  `platforms/android/app/src/main/java/agf/tresenraya/`:
+  - `Anuncios.java`: la misma de ScanBarCodeAGF salvo el paquete. Si se arregla algo en una, pasarlo
+    a la otra.
+  - `Valoracion.java`: pide valorar la app sin salir de ella (`com.google.android.play:review`). Solo
+    aparece con la app instalada desde Play (vale el canal interno), y Google decide si la enseña.
+- **Cuándo sale cada cosa** (`anuncios.js`, lógica pura probada en `test/anuncios.test.js`): al
+  aceptar el resultado de una partida o de un torneo (`anunciosTrasPartida` en `app.js`). Tras la
+  3.ª, 10.ª y 25.ª victoria contra la IA (`VictoriasParaValorar` en `localStorage`) se pide la
+  valoración y esa vez no hay anuncio. Si no, el intersticial: nunca en la primera partida de la
+  sesión ni en dos seguidas, 2 minutos como mínimo entre uno y otro y con probabilidad 0,3.
+- **IDs de AdMob**: app `~3403813497`, banner `/8820270638`, intersticial `/5219883075`.
+- **Banner** superpuesto abajo: la variable CSS `--alto-banner` le reserva el hueco con su alto real.
+- **En la web** no hay Cordova y `anuncios.js` no hace nada. Los anuncios son vistas nativas, así
+  que la CSP de `index.html` no cambia (`deploy/web.mjs` parchea su comentario «Todo va dentro del APK… puente de Cordova. -->»:
+  no cambiarlo sin cambiar el paso).
+- **Depurar**: `adb logcat -s Anuncios Valoracion`.

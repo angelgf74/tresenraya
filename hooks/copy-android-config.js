@@ -2,7 +2,7 @@
 /**
  * Hook before_build de Cordova.
  *
- * Copia la configuracion de optimizacion (R8) desde android-config/ al
+ * Copia la configuracion de optimizacion (R8) y las clases nativas desde android-config/ al
  * proyecto Android generado. Cordova regenera platforms/android en cada
  * "platform add", de modo que estos ficheros se perderian si vivieran solo
  * dentro de platforms/.
@@ -10,6 +10,8 @@
  *   android-config/build-extras.gradle  -> platforms/android/app/build-extras.gradle
  *   android-config/proguard-rules.pro   -> platforms/android/app/proguard-rules.pro
  *   android-config/keep.xml             -> platforms/android/app/src/main/res/raw/keep.xml
+ *   android-config/Anuncios.java        -> platforms/android/app/src/main/java/agf/tresenraya/
+ *   android-config/Valoracion.java      -> platforms/android/app/src/main/java/agf/tresenraya/
  *
  * Ademas garantiza que gradle.properties declare android.enableR8.fullMode=true.
  */
@@ -32,7 +34,10 @@ module.exports = function (context) {
     const copias = [
         ['build-extras.gradle', path.join(appDir, 'build-extras.gradle')],
         ['proguard-rules.pro', path.join(appDir, 'proguard-rules.pro')],
-        ['keep.xml', path.join(appDir, 'src', 'main', 'res', 'raw', 'keep.xml')]
+        ['keep.xml', path.join(appDir, 'src', 'main', 'res', 'raw', 'keep.xml')],
+        // Clases nativas propias (ver los <feature> de config.xml)
+        ['Anuncios.java', path.join(appDir, 'src', 'main', 'java', 'agf', 'tresenraya', 'Anuncios.java')],
+        ['Valoracion.java', path.join(appDir, 'src', 'main', 'java', 'agf', 'tresenraya', 'Valoracion.java')]
     ];
 
     copias.forEach(function ([nombre, destino]) {

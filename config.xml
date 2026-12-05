@@ -1,18 +1,19 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="agf.tresenraya" version="1.0.26" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+<widget id="agf.tresenraya" version="1.0.27" xmlns="http://www.w3.org/ns/widgets" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" xmlns:cdv="http://cordova.apache.org/ns/1.0">
     <name>Tres en Raya</name>
-    <description>Juego Tres en Raya con IA minimax y modo multijugador</description>
+    <description>Juego Tres en Raya con IA minimax y modo de 2 jugadores en el mismo móvil</description>
     <author email="angelgf@gmail.com" href="https://angelgf.com.es">Angel</author>
     <content src="index.html" />
     <allow-intent href="https://*/*" />
     <platform name="android">
         <hook type="before_build" src="hooks/copy-android-config.js" />
+        <hook type="after_prepare" src="hooks/manifest-tools.js" />
         <preference name="Orientation" value="portrait" />
-        <!-- 24 lo exige la protección automática de Play (Integridad de la app):
-             con 21 rechaza la subida. Las librerías (play-services-ads 23.6.0,
-             appcompat 1.7.1, webkit 1.14.0 y core-splashscreen 1.0.1) admitirían
-             21. Es también el valor por defecto de cordova-android 15. -->
-        <preference name="android-minSdkVersion" value="24" />
+        <!-- 26 (Android 8), igual que ScanBarCodeAGF, con la que comparte
+             Anuncios.java y play-services-ads 25.5.0. En Play no había ningún
+             dispositivo con Android 7 en los 28 días anteriores (2026-12-05).
+             Por debajo de 24 Play ya rechazaba la subida (Integridad de la app). -->
+        <preference name="android-minSdkVersion" value="26" />
         <preference name="android-targetSdkVersion" value="37" />
         <preference name="Fullscreen" value="false" />
         <preference name="StatusBarOverlaysWebView" value="false" />
@@ -34,6 +35,34 @@
         <!-- Pantalla de carga: icono de la app sobre el papel cálido del rediseño (R2-P7) -->
         <preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/splash/android/splash.png" />
         <preference name="AndroidWindowSplashScreenBackground" value="#FAF7F1" />
+
+        <!-- Clases nativas propias de android-config/ (las copia el hook):
+             Anuncios.java (AdMob) y Valoracion.java (valorar sin salir de la app).
+             Tienen que ir en un config-file: Cordova descarta los <feature> sueltos. -->
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="Anuncios">
+                <param name="android-package" value="agf.tresenraya.Anuncios" />
+            </feature>
+            <feature name="Valoracion">
+                <param name="android-package" value="agf.tresenraya.Valoracion" />
+            </feature>
+        </config-file>
+        <!-- ID de la app de AdMob. Sin él el SDK de anuncios cierra la app al arrancar
+             ("Missing application ID"). -->
+        <config-file target="AndroidManifest.xml" parent="/manifest/application">
+            <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-8600791204816041~3403813497" />
+        </config-file>
+        <!-- La app tiene niños en su público (política de Familias): play-services-ads
+             añade a la fusión del manifiesto el permiso AD_ID y los de Privacy Sandbox
+             (ACCESS_ADSERVICES_*), y aquí se quitan. Los anuncios van con el
+             tratamiento infantil, que tampoco envía el ID.
+             El espacio de nombres tools lo declara hooks/manifest-tools.js. -->
+        <config-file target="AndroidManifest.xml" parent="/manifest">
+            <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
+            <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" tools:node="remove" />
+            <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove" />
+            <uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS" tools:node="remove" />
+        </config-file>
     </platform>
     <preference name="DisallowOverscroll" value="true" />
     <preference name="BackupWebStorage" value="local" />
