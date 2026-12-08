@@ -1,0 +1,1 @@
+• Fixed: if an ad could not be refreshed, the banner covered the bottom of the screen.

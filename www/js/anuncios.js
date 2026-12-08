@@ -70,10 +70,12 @@ const Anuncios = (() => {
         pedidos = true;
 
         // El banner va superpuesto al WebView: la página le reserva su alto real,
-        // que llega en dp (igual que los px de CSS). Si no carga, no queda hueco.
+        // que llega en dp (igual que los px de CSS). Hasta que carga el primero no hay
+        // hueco. Solo cuenta «cargado»: si falla una renovación, el SDK sigue enseñando
+        // el anuncio anterior y el hueco tiene que seguir.
         cordova.exec((evento) => {
-            const alto = evento && evento.evento === 'cargado' ? evento.alto : 0;
-            document.documentElement.style.setProperty('--alto-banner', alto + 'px');
+            if (!evento || evento.evento !== 'cargado') return;
+            document.documentElement.style.setProperty('--alto-banner', evento.alto + 'px');
         }, () => {}, 'Anuncios', 'banner', [IDS.banner]);
         cordova.exec(() => {}, () => {}, 'Anuncios', 'cargarIntersticial', [IDS.intersticial]);
     }
