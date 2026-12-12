@@ -18,6 +18,19 @@ const Anuncios = (() => {
         intersticial: 'ca-app-pub-8600791204816041/5219883075'
     };
 
+    // Unidades de demostración de Google (banner adaptable e intersticial): llevan el
+    // rótulo «Test Ad» y se pueden tocar. Se usan cuando la app no viene de una tienda,
+    // es decir, instalada por USB para probarla: ver y tocar anuncios reales propios
+    // cuenta como tráfico no válido en AdMob.
+    const IDS_DEMO = {
+        banner:      'ca-app-pub-3940256099942544/9214589741',
+        intersticial: 'ca-app-pub-3940256099942544/1033173712'
+    };
+
+    // estadoInicio: la respuesta de "iniciar"; sinInstalador lo calcula Anuncios.java.
+    // Si falta o no es true, anuncios reales.
+    const idsPara = (estadoInicio) => (estadoInicio && estadoInicio.sinInstalador === true ? IDS_DEMO : IDS);
+
     // Nunca en la primera partida de la sesión, nunca en dos seguidas (AdMob no
     // admite más de un intersticial cada dos acciones), nunca antes de 2 minutos
     // desde el anterior y, cumplido eso, con probabilidad 0,3.
@@ -68,6 +81,7 @@ const Anuncios = (() => {
         estado = respuesta;
         if (!respuesta || !respuesta.puedePedirAnuncios || pedidos) return;
         pedidos = true;
+        const ids = idsPara(respuesta);
 
         // El banner va superpuesto al WebView: la página le reserva su alto real,
         // que llega en dp (igual que los px de CSS). Hasta que carga el primero no hay
@@ -76,8 +90,8 @@ const Anuncios = (() => {
         cordova.exec((evento) => {
             if (!evento || evento.evento !== 'cargado') return;
             document.documentElement.style.setProperty('--alto-banner', evento.alto + 'px');
-        }, () => {}, 'Anuncios', 'banner', [IDS.banner]);
-        cordova.exec(() => {}, () => {}, 'Anuncios', 'cargarIntersticial', [IDS.intersticial]);
+        }, () => {}, 'Anuncios', 'banner', [ids.banner]);
+        cordova.exec(() => {}, () => {}, 'Anuncios', 'cargarIntersticial', [ids.intersticial]);
     }
 
     // Google obliga a ofrecer cambiar la respuesta cuando se pidió consentimiento.
@@ -112,8 +126,8 @@ const Anuncios = (() => {
     }
 
     return {
-        IDS, REGLAS, VALORAR_TRAS,
-        debeMostrarIntersticial, debePedirValoracion,
+        IDS, IDS_DEMO, REGLAS, VALORAR_TRAS,
+        idsPara, debeMostrarIntersticial, debePedirValoracion,
         iniciar, trasPartida, hayOpcionesDePrivacidad, mostrarOpcionesDePrivacidad
     };
 })();

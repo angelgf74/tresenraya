@@ -1,7 +1,9 @@
 package agf.tresenraya;
 
 import android.app.Activity;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
+import android.os.Build;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.Gravity;
@@ -52,7 +54,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
  *             simularEEE, dispositivosPruebaConsentimiento })
  *       Pide el consentimiento, muestra el formulario si hace falta e inicia el SDK si se
  *       pueden pedir anuncios. Responde con el estado: { puedePedirAnuncios,
- *       estadoConsentimiento, opcionesPrivacidadRequeridas, error }.
+ *       estadoConsentimiento, opcionesPrivacidadRequeridas, sinInstalador, error }.
+ *       sinInstalador: la copia no viene de una tienda (instalada por adb para probarla);
+ *       quien llama decide con eso si pide anuncios de demostración.
  *   opcionesPrivacidad()
  *       Abre el formulario para cambiar la respuesta y responde con el estado nuevo.
  *   banner(idBloque, tamano)
@@ -188,6 +192,7 @@ public class Anuncios extends CordovaPlugin {
             estado.put("estadoConsentimiento", consentimiento.getConsentStatus());
             estado.put("opcionesPrivacidadRequeridas", consentimiento.getPrivacyOptionsRequirementStatus()
                     == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED);
+            estado.put("sinInstalador", sinInstalador(actividad));
             estado.put("error", error == null ? JSONObject.NULL : error);
         } catch (JSONException e) {
             respuesta.error(e.getMessage());
@@ -220,6 +225,28 @@ public class Anuncios extends CordovaPlugin {
             Log.i(ETIQUETA, "SDK " + MobileAds.getVersion() + " iniciado");
             respuesta.success(estado);
         }).start();
+    }
+
+    /**
+     * La copia no tiene instalador registrado, o es el de adb: se instaló por USB para
+     * probarla y no desde una tienda. Ante la duda responde false (anuncios reales).
+     */
+    @SuppressWarnings("deprecation")
+    private static boolean sinInstalador(Activity actividad) {
+        String instalador;
+        try {
+            PackageManager paquetes = actividad.getPackageManager();
+            String paquete = actividad.getPackageName();
+            instalador = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                    ? paquetes.getInstallSourceInfo(paquete).getInstallingPackageName()
+                    : paquetes.getInstallerPackageName(paquete);
+        } catch (PackageManager.NameNotFoundException | RuntimeException e) {
+            Log.w(ETIQUETA, "Instalador: no se pudo leer", e);
+            return false;
+        }
+        boolean sin = instalador == null || instalador.isEmpty() || "com.android.shell".equals(instalador);
+        Log.i(ETIQUETA, "Instalador: " + instalador + (sin ? " (anuncios de demostración)" : ""));
+        return sin;
     }
 
     // ── Banner ───────────────────────────────────────────────────────────────────────

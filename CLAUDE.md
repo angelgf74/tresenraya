@@ -68,6 +68,14 @@ el APK más reciente de `release/` y abre la app.
   valoración y esa vez no hay anuncio. Si no, el intersticial: nunca en la primera partida de la
   sesión ni en dos seguidas, 2 minutos como mínimo entre uno y otro y con probabilidad 0,3.
 - **IDs de AdMob**: app `~3403813497`, banner `/8820270638`, intersticial `/5219883075`.
+- **Probar sin tráfico real**: una copia instalada por USB (`install-usb.ps1`, que usa `adb install`)
+  no tiene instalador registrado; `Anuncios.java` lo dice en el estado de `iniciar`
+  (`sinInstalador`) y `anuncios.js` pide entonces las unidades de demostración de Google
+  (`IDS_DEMO`, con el rótulo «Test Ad»). Ver o tocar anuncios reales propios cuenta como tráfico
+  no válido en AdMob. La copia instalada desde Play (también la de prueba interna) lleva anuncios
+  reales: ahí no se tocan, salvo que el móvil esté dado de alta como dispositivo de prueba
+  (`dispositivosPrueba` en `iniciar`, con el ID que sale en `adb logcat -s Ads`). En logcat,
+  `Anuncios` escribe «Instalador: …» al arrancar.
 - **Banner** superpuesto abajo: la variable CSS `--alto-banner` le reserva el hueco con su alto real.
 - **En la web** no hay Cordova y `anuncios.js` no hace nada. Los anuncios son vistas nativas, así
   que la CSP de `index.html` no cambia (`deploy/web.mjs` parchea su comentario «Todo va dentro del APK… puente de Cordova. -->»:
