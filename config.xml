@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="agf.tresenraya" version="1.0.28" xmlns="http://www.w3.org/ns/widgets" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+<widget id="agf.tresenraya" version="1.0.29" xmlns="http://www.w3.org/ns/widgets" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" xmlns:cdv="http://cordova.apache.org/ns/1.0">
     <name>Tres en Raya</name>
     <description>Juego Tres en Raya con IA minimax y modo de 2 jugadores en el mismo móvil</description>
     <author email="angelgf@gmail.com" href="https://angelgf.com.es">Angel</author>
