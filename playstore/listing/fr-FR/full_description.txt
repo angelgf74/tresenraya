@@ -1,0 +1,22 @@
+Pensez-vous pouvoir battre une IA qui ne perd jamais ?
+
+Le morpion est le grand classique que vous connaissez, avec une IA capable de calculer chaque partie jusqu'au bout. Choisissez le niveau qui vous convient, de la partie détendue au défi impossible de battre une IA parfaite.
+
+FONCTIONNALITÉS
+• 4 niveaux de difficulté, de Facile à Impossible (IA minimax avec élagage alpha-bêta)
+• Jouez contre l'IA ou à deux sur le même appareil
+• Mode tournoi, au meilleur des 3 ou 5 parties
+• Statistiques des parties jouées, des victoires et des nuls, détaillées par niveau contre l'IA
+• Minuteur de tour en option
+• Annulation du coup, même contre l'IA
+• La partie en cours est enregistrée automatiquement : reprenez là où vous vous étiez arrêté
+• Thème clair et thème sombre
+• Son avec réglage du volume et mode muet
+• Accessible : navigation complète au clavier, lecteurs d'écran, focus visible et respect de « réduire les animations »
+• Aucune connexion nécessaire pour jouer
+
+Les textes du jeu sont en anglais ou en espagnol.
+
+Aussi appelé tic-tac-toe ou OXO.
+
+Gratuit, sans inscription.

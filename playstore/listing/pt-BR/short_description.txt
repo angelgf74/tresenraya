@@ -1,0 +1,1 @@
+Jogo da velha com IA imbatível, 2 jogadores no mesmo celular, torneios e placar

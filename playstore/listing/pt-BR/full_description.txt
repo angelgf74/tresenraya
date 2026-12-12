@@ -1,0 +1,22 @@
+Acha que consegue vencer uma IA que nunca perde?
+
+Jogo da Velha é o clássico de sempre, com uma IA que calcula cada partida até o fim. Escolha o nível que combina com você, de uma partida tranquila ao desafio impossível de vencer uma IA perfeita.
+
+RECURSOS
+• 4 níveis de dificuldade, de Fácil a Impossível (IA minimax com poda alfa-beta)
+• Jogue contra a IA ou com outra pessoa no mesmo aparelho
+• Modo torneio, melhor de 3 ou de 5 partidas
+• Estatísticas de partidas jogadas, vitórias e empates, separadas por nível contra a IA
+• Cronômetro de jogada opcional
+• Desfazer jogada, também contra a IA
+• A partida em andamento é salva automaticamente: continue de onde parou
+• Tema claro e escuro
+• Som com controle de volume e modo silencioso
+• Acessível: navegação completa pelo teclado, suporte a leitores de tela, foco visível e respeito a "reduzir movimento"
+• Não precisa de conexão para jogar
+
+Os textos do jogo estão em inglês ou espanhol.
+
+Também conhecido como tic-tac-toe ou jogo do galo.
+
+Grátis, sem cadastro.

@@ -1,0 +1,1 @@
+Tic-Tac-Toe mit unschlagbarer KI, 2 Spieler an einem Handy, Turniere, Statistik

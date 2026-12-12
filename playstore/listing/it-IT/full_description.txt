@@ -1,0 +1,22 @@
+Pensi di poter battere un'IA che non perde mai?
+
+Tris è il classico di sempre, con un'IA che calcola ogni partita fino alla fine. Scegli il livello adatto a te, dalla partita rilassata alla sfida impossibile di battere un'IA perfetta.
+
+CARATTERISTICHE
+• 4 livelli di difficoltà, da Facile a Impossibile (IA minimax con potatura alfa-beta)
+• Gioca contro l'IA o con un'altra persona sullo stesso dispositivo
+• Modalità torneo, al meglio delle 3 o delle 5 partite
+• Statistiche di partite giocate, vittorie e pareggi, suddivise per livello contro l'IA
+• Timer del turno facoltativo
+• Annulla mossa, anche contro l'IA
+• La partita in corso si salva da sola: riprendi da dove avevi lasciato
+• Tema chiaro e scuro
+• Audio con regolazione del volume e silenzioso
+• Accessibile: navigazione completa da tastiera, supporto agli screen reader, focus visibile e rispetto di «riduci movimento»
+• Nessuna connessione necessaria per giocare
+
+I testi del gioco sono in inglese o in spagnolo.
+
+Conosciuto anche come tic-tac-toe o cerchi e croci.
+
+Gratis, senza registrazione.

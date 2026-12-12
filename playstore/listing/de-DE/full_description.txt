@@ -1,0 +1,22 @@
+Glaubst du, du kannst eine KI schlagen, die nie verliert?
+
+Tic-Tac-Toe ist der Klassiker, den du kennst, mit einer KI, die jede Partie bis zum Ende durchrechnet. Wähle die Stufe, die zu dir passt: von der entspannten Runde bis zur unmöglichen Aufgabe, eine perfekte KI zu besiegen.
+
+FUNKTIONEN
+• 4 Schwierigkeitsstufen, von Leicht bis Unmöglich (Minimax-KI mit Alpha-Beta-Suche)
+• Spiele gegen die KI oder zu zweit auf demselben Gerät
+• Turniermodus: Best of 3 oder Best of 5
+• Statistik zu gespielten Partien, Siegen und Unentschieden, gegen die KI nach Stufe aufgeschlüsselt
+• Zugtimer, wenn du willst
+• Zug zurücknehmen, auch gegen die KI
+• Die laufende Partie wird automatisch gespeichert: Mach dort weiter, wo du aufgehört hast
+• Helles und dunkles Design
+• Ton mit Lautstärkeregler und Stummschaltung
+• Barrierefrei: vollständige Tastaturbedienung, Screenreader-Unterstützung, sichtbarer Fokus und Rücksicht auf „Bewegung reduzieren“
+• Keine Internetverbindung zum Spielen nötig
+
+Die Texte im Spiel sind auf Englisch oder Spanisch.
+
+Auch bekannt als Drei gewinnt, XXO oder Kreis und Kreuz.
+
+Kostenlos, ohne Anmeldung.
