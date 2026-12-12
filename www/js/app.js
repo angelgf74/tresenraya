@@ -990,6 +990,10 @@ function bindEvents() {
 }
 
 // ── Arranque ───────────────────────────────────────────
+// Dentro de la app, la WebView ya queda entre las barras del sistema: se le dice
+// al CSS para que no vuelva a sumar los márgenes seguros (html.en-app en app.css).
+if (window.cordova) document.documentElement.classList.add('en-app');
+
 // La traducción no depende de Cordova: se aplica ya en DOMContentLoaded,
 // mucho antes que 'deviceready'/'load', para evitar el parpadeo en
 // español en dispositivos con el idioma en inglés.

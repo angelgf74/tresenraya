@@ -109,8 +109,21 @@ body {
     font-family: 'Work Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
     color: var(--ink);
     /* Espacio seguro para muescas y barra de navegación Android */
-    padding-top: env(safe-area-inset-top);
-    padding-bottom: env(safe-area-inset-bottom);
+    padding-top: var(--margen-arriba);
+    padding-bottom: var(--margen-abajo);
+}
+
+/* Márgenes seguros del sistema. Dentro de la app (html.en-app, lo pone app.js) valen 0:
+   la WebView ya queda entre las barras del sistema (StatusBarOverlaysWebView=false en
+   config.xml), pero los móviles con la cámara en la pantalla siguen dando su alto en
+   env(safe-area-inset-top), y sumarlo dejaba un hueco doble arriba. */
+:root {
+    --margen-arriba: env(safe-area-inset-top, 0px);
+    --margen-abajo: env(safe-area-inset-bottom, 0px);
+}
+html.en-app {
+    --margen-arriba: 0px;
+    --margen-abajo: 0px;
 }
 
 /* ── Contenedor principal ── */
@@ -806,7 +819,48 @@ h1.burning {
    dejaba un hueco de sobra que podía forzar scroll vertical. */
 @media (min-height: 750px) {
     .game-container {
-        justify-content: center;
         min-height: unset;
+    }
+}
+
+/* ── Todo a la vista, sin desplazar ──
+   El contenedor mide lo que queda entre las barras del sistema y, cuando el contenido
+   no cabe (móviles bajos, banner de anuncios, fila de configuración abierta), lo único
+   que encoge es el tablero, hasta 11rem de lado. Por debajo de eso la página se
+   desplaza, como antes.
+   - El hueco del banner es un elemento final (::after) y no un relleno: así sigue
+     detrás del último control aunque el contenido se salga del contenedor.
+   - #capa-tablero tiene un alto ideal fijo (flex-basis) y es contenedor de tamaño: el
+     tablero se calcula con lo que de verdad le queda (cqh), no con una fracción de la
+     pantalla.
+   Sin dvh o sin consultas de contenedor se queda la regla de arriba (44vh). */
+@supports (height: 1dvh) and (container-type: size) {
+    .game-container {
+        height: calc(100dvh - var(--margen-arriba) - var(--margen-abajo));
+        min-height: 0;
+        padding-bottom: 0;
+    }
+    .game-container::after {
+        content: '';
+        flex: 0 0 calc(0.5rem + var(--alto-banner, 0px));
+        /* con ancho: una caja de ancho 0 no cuenta para el desplazamiento */
+        align-self: stretch;
+    }
+    #capa-tablero {
+        /* lado ideal del tablero + la franja de debajo (.bajo-tablero) */
+        flex: 0 1 calc(min(320px, 92vw) + 2.25rem);
+        min-height: calc(11rem + 2.25rem);
+        container-type: size;
+    }
+    .tablero-wrapper {
+        width: min(320px, 100cqw, 100cqh - 2.25rem);
+        height: min(320px, 100cqw, 100cqh - 2.25rem);
+        /* para que las fichas midan según el tablero (cqi) */
+        container-type: inline-size;
+    }
+    .celda { font-size: min(3.8rem, 20vw, 21cqi); }
+
+    @media (max-width: 360px) {
+        .game-container::after { flex-basis: calc(1.5rem + var(--alto-banner, 0px)); }
     }
 }

@@ -77,6 +77,11 @@ el APK más reciente de `release/` y abre la app.
   (`dispositivosPrueba` en `iniciar`, con el ID que sale en `adb logcat -s Ads`). En logcat,
   `Anuncios` escribe «Instalador: …» al arrancar.
 - **Banner** superpuesto abajo: la variable CSS `--alto-banner` le reserva el hueco con su alto real.
+  La pantalla tiene que caber entera sin desplazar: `.game-container` mide el alto visible y lo
+  único que encoge es el tablero (bloque «Todo a la vista» al final de `app.css`). Dentro de la app
+  los márgenes seguros valen 0 (`html.en-app`, lo pone `app.js`), porque la WebView ya queda entre
+  las barras del sistema y `env(safe-area-inset-top)` daba un hueco doble en móviles con cámara en
+  pantalla. Para comprobarlo sin móvil: servir `www/` y medir a 368×708 con `--alto-banner: 57px`.
 - **En la web** no hay Cordova y `anuncios.js` no hace nada. Los anuncios son vistas nativas, así
   que la CSP de `index.html` no cambia (`deploy/web.mjs` parchea su comentario «Todo va dentro del APK… puente de Cordova. -->»:
   no cambiarlo sin cambiar el paso).
