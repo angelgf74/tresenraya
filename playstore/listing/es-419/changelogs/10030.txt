@@ -1,0 +1,1 @@
+• Con el anuncio en pantalla, el juego cabe entero: ya no hay que desplazar para ver el marcador y los botones.
